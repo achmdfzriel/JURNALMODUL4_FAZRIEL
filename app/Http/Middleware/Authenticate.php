@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Support\Facades\Auth;
+
+class Authenticate
+{
+    public function handle($request, Closure $next)
+    {
+        // Izinkan halaman login, register, dan home tanpa autentikasi
+        if ($request->routeIs('login')
+        || $request->routeIs('register')
+        || $request->routeIs('home')) {
+        return $next($request);
+    }   
+
+
+        // Jika belum login
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        return $next($request);
+    }
+}
